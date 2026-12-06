@@ -8,7 +8,7 @@ if ('POST' === $_SERVER['REQUEST_METHOD'] && '.state' === $_['path'] && empty($_
 Hook::set('_', function ($_) use ($link, $state) {
     if ('.state' === $_['path']) {
         $time = new Time;
-        $formats = [];
+        $patterns = [];
         foreach ([
             '%A, %B %d, %Y',
             '%A, %d %B %Y',
@@ -17,8 +17,8 @@ Hook::set('_', function ($_) use ($link, $state) {
             '%Y/%m/%d %T',
             '%c',
             '%x',
-        ] as $format) {
-            $formats[$format] = $time($format);
+        ] as $pattern) {
+            $patterns[$pattern] = $time($pattern);
         }
         $lot = [];
         foreach (Pages::from(LOT . D . 'page', x\page\x())->sort([1, 'title']) as $v) {
@@ -30,14 +30,14 @@ Hook::set('_', function ($_) use ($link, $state) {
             'lot' => [],
             'type' => 'fields'
         ];
-        $_['lot']['desk']['lot']['form']['lot'][1]['lot']['tabs']['lot']['blog']['lot']['fields']['lot']['time-format'] = [
+        $_['lot']['desk']['lot']['form']['lot'][1]['lot']['tabs']['lot']['blog']['lot']['fields']['lot']['time-pattern'] = [
             'block' => true,
-            'lot' => $formats,
-            'name' => 'state[y][outdoorsy][page][timeFormat]',
+            'lot' => $patterns,
+            'name' => 'state[y][outdoorsy][page][time][pattern]',
             'stack' => 110,
             'title' => 'Date/Time',
             'type' => 'item',
-            'value' => $state->y->outdoorsy->page->timeFormat ?? '%F %T'
+            'value' => $state->y->outdoorsy->page->time->pattern ?? '%F %T'
         ];
         $_['lot']['desk']['lot']['form']['lot'][1]['lot']['tabs']['lot']['blog']['lot']['fields']['lot']['options'] = [
             'lot' => [

@@ -2,16 +2,10 @@
   [role='doc-toc'] {
     [role='doc-pagelist'] {
       li {
-        &:last-child {
-          &::after {
-            background: #fef4db url('back-repeat-enter.jpg') no-repeat -150px -150px;
-          }
+        &::after,
+        &::before {
+          border-color: #c4b395;
         }
-      }
-    }
-    [role='heading'] {
-      &::before {
-        display: none;
       }
     }
   }

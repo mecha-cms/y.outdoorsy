@@ -8,15 +8,18 @@ if (isset($state->x->tag)) {
     }
     $a = $list = [];
     foreach (Pages::from($folder, $x, $deep) as $v) {
-        $a = array_merge($a, (array) $v->kind);
+        if (!$tags = $v->tags) {
+            continue;
+        }
+        foreach ($tags as $tag) {
+            $a[] = $tag->name;
+        }
     }
     $current = (lot('tag')->link ?? "") . '/';
     foreach (array_count_values($a) as $k => $v) {
-        if ($name = To::tag($k)) {
-            if ($f = exist(LOT . D . 'tag' . D . $name . '.{' . $x . '}', 1)) {
-                $tag = new Tag($f, ['parent' => $file ?: null]);
-                $list[$t = $tag->title] = '<a' . (0 === strpos($current, ($k = $tag->link) . '/') ? ' aria-current="true"' : "") . ' href="' . $k . '" rel="tag">' . $t . '</a> <span aria-label="' . eat(i('%d post' . (1 === $v ? "" : 's'), [$v])) . '" role="status">(' . $v . ')</span>';
-            }
+        if ($f = exist(LOT . D . 'tag' . D . $k . '.{' . $x . '}', 1)) {
+            $tag = new Tag($f, ['parent' => $file ?: null]);
+            $list[$t = $tag->title] = '<a' . (0 === strpos($current, ($k = $tag->link) . '/') ? ' aria-current="true"' : "") . ' href="' . $k . '" rel="tag">' . $t . '</a> <span aria-label="' . eat(i('%d post' . (1 === $v ? "" : 's'), [$v])) . '" role="status">(' . $v . ')</span>';
         }
     }
     ksort($list);

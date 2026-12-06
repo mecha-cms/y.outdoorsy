@@ -125,14 +125,14 @@ li:where(:not(:first-child)) > :where(address,
   --font-0: Tahoma, Verdana, Geneva, sans-serif;
   --font-1: Georgia, "URW Bookman L", serif;
   --font-2: "Courier New", "Nimbus Mono L", monospace;
-  background: #2a231b url("back-repeat.jpg") repeat-y 50% 0;
+  background: #2a231b url("outdoorsy/back-repeat.jpg") repeat-y 50% 0;
   color: #584d40;
   font: 13px/1.25 var(--font-0);
   text-align: left;
 }
 
 :root::before {
-  background: transparent url("back.jpg") no-repeat 50% 0;
+  background: transparent url("outdoorsy/back.jpg") no-repeat 50% 0;
   content: "";
   height: 800px;
   left: 0;
@@ -142,7 +142,7 @@ li:where(:not(:first-child)) > :where(address,
 }
 
 body {
-  background: transparent url("back-repeat-enter.jpg") no-repeat 50% 172px;
+  background: transparent url("outdoorsy/back-repeat-enter.jpg") no-repeat 50% 172px;
   margin: 0 auto;
   position: relative;
   width: 950px;
@@ -268,7 +268,7 @@ video {
 }
 
 blockquote {
-  background: transparent url("quote.jpg") no-repeat 0 50%;
+  background: transparent url("outdoorsy/quote.jpg") no-repeat 0 50%;
   font-size: 110%;
   padding: 0 0 0 20px;
 }
@@ -672,7 +672,7 @@ textarea {
 }
 
 .footer {
-  background: transparent url("back-repeat-exit.jpg") no-repeat 50% 100%;
+  background: transparent url("outdoorsy/back-repeat-exit.jpg") no-repeat 50% 100%;
   height: 233px;
   margin: 35px 0 0;
 }
@@ -753,7 +753,7 @@ textarea {
   margin: 30px 0 0;
 }
 .page > header {
-  background: transparent url("hr.jpg") no-repeat 0 100%;
+  background: transparent url("outdoorsy/hr.jpg") no-repeat 0 100%;
   font-family: var(--font-1);
   margin: 0 0 15px;
   padding: 0 0 15px;
@@ -924,11 +924,9 @@ form[name=search] p {
   margin: 0;
 }
 
-[role=doc-toc] [role=doc-pagelist] li:last-child::after {
-  background: #fef4db url("back-repeat-enter.jpg") no-repeat -150px -150px;
-}
-[role=doc-toc] [role=heading]::before {
-  display: none;
+[role=doc-toc] [role=doc-pagelist] li::after,
+[role=doc-toc] [role=doc-pagelist] li::before {
+  border-color: #c4b395;
 }
 
 form[name=user] {

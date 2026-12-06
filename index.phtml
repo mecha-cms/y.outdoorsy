@@ -8,7 +8,7 @@
     <?php endif; ?>
     <meta content="<?= eat($page->author); ?>" name="author">
     <title>
-      <?= w($t->reverse); ?>
+      <?= w($t->reverse()); ?>
     </title>
     <link href="<?= eat($link->base('/favicon.ico')); ?>" rel="icon">
     <link href="<?= eat($link->current(false, false)); ?>" rel="canonical">
@@ -77,7 +77,7 @@
                   <?php if ($site->has('parent')): ?>
                     <p>
                       <time datetime="<?= eat($page->time->format('c')); ?>">
-                        <?= $page->time($state->y->outdoorsy->page->time->format ?? '%F %T'); ?>
+                        <?= $page->time($state->y->outdoorsy->page->time->pattern ?? '%F %T'); ?>
                       </time>
                     </p>
                   <?php endif; ?>
@@ -135,8 +135,8 @@
                     <?php endif; ?>
                   </header>
                 <?php endif; ?>
-                <?php $excerpt_format = $state->y->outdoorsy->page->excerpt ?? 250; ?>
-                <?php $time_format = $state->y->outdoorsy->page->time->format ?? '%F %T'; ?>
+                <?php $excerpt_limit = $state->y->outdoorsy->page->excerpt ?? 250; ?>
+                <?php $time_pattern = $state->y->outdoorsy->page->time->pattern ?? '%F %T'; ?>
                 <?php if ($pages->count): ?>
                   <?php foreach ($pages as $page): ?>
                     <article class="page" id="page:<?= eat($page->id); ?>">
@@ -156,12 +156,12 @@
                         <?php endif; ?>
                         <p>
                           <time datetime="<?= eat($page->time->format('c')); ?>">
-                            <?= $page->time($time_format); ?>
+                            <?= $page->time($time_pattern); ?>
                           </time>
                         </p>
                       </header>
                       <div>
-                        <?= $page->excerpt ?? '<p>' . To::description($page->description ?? $page->content, $excerpt_format) . '</p>'; ?>
+                        <?= $page->excerpt ?? '<p>' . To::description($page->description ?? $page->content, $excerpt_limit) . '</p>'; ?>
                         <p role="group">
                           <a href="<?= eat($page->link); ?>#next:<?= eat($page->id); ?>">
                             <?= i('Read More'); ?>

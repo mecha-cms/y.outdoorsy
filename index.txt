@@ -3,10 +3,11 @@ title: Outdoorsy
 description: Two columns blog layout with old paper background.
 image: /lot/y/outdoorsy/index.png
 images:
-  - /lot/y/outdoorsy/index.png
-  - /lot/y/outdoorsy/index/1.png
+  - /lot/y/outdoorsy.png
+  - /lot/y/outdoorsy/1.png
 author: Taufik Nurrohman
-links: [http://www.themespreview.com]
+links:
+  - http://www.themespreview.com
 type: Markdown
 version: 3.0.0
 ...
