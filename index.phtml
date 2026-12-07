@@ -6,7 +6,9 @@
     <?php if ($s = w($page->description ?? $site->description ?? "")): ?>
       <meta content="<?= $s; ?>" name="description">
     <?php endif; ?>
-    <meta content="<?= eat($page->author); ?>" name="author">
+    <?php if ($s = $page->author ?? $page->user ?? ""): ?>
+      <meta content="<?= $s; ?>" name="author">
+    <?php endif; ?>
     <title>
       <?= w($t->reverse()); ?>
     </title>
@@ -16,20 +18,24 @@
   <body>
     <div class="body">
       <header class="header">
-        <h1>
-          <?php if ($site->is('home')): ?>
-            <a aria-current="page">
-              <?= $site->title; ?>
-            </a>
-          <?php else: ?>
-            <a href="<?= eat($link->home); ?>">
-              <?= $site->title; ?>
-            </a>
-          <?php endif; ?>
-        </h1>
-        <p>
-          <?= $site->description; ?>
-        </p>
+        <?php if ($s = $site->title): ?>
+          <h1>
+            <?php if ($site->is('home')): ?>
+              <a aria-current="page">
+                <?= $s; ?>
+              </a>
+            <?php else: ?>
+              <a href="<?= eat($link->home); ?>">
+                <?= $s; ?>
+              </a>
+            <?php endif; ?>
+          </h1>
+        <?php endif; ?>
+        <?php if ($s = $site->description): ?>
+          <p>
+            <?= $s; ?>
+          </p>
+        <?php endif; ?>
       </header>
       <h2>
         <?= i('Navigation'); ?>
@@ -76,7 +82,7 @@
                   <?php endif; ?>
                   <?php if ($site->has('parent')): ?>
                     <p>
-                      <time datetime="<?= eat($page->time->format('c')); ?>">
+                      <time datetime="<?= eat($page->time->f('c')); ?>">
                         <?= $page->time($state->y->outdoorsy->page->time->pattern ?? '%F %T'); ?>
                       </time>
                     </p>
@@ -155,7 +161,7 @@
                           </h3>
                         <?php endif; ?>
                         <p>
-                          <time datetime="<?= eat($page->time->format('c')); ?>">
+                          <time datetime="<?= eat($page->time->f('c')); ?>">
                             <?= $page->time($time_pattern); ?>
                           </time>
                         </p>
