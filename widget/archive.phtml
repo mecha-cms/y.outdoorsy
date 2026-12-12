@@ -1,53 +1,63 @@
 <?php
 
+if (!isset($state->x->archive)) {
+    echo '<p role="status">' . i('Missing %s extension.', ['<a href="https://mecha-cms.com/store/extension/archive" target="_blank">archive</a>']) . '</p>';
+    return;
+}
+
+$folder = LOT . D . 'page' . rawurldecode($sub_log ??= $sub ?? $state->subLog ?? '/article');
+
+if (!$file = exist($folder . '.{' . ($x = x\page\x()) . '}', 1)) {
+    return;
+}
+
+$archives = [];
+$deep ??= Page::from($file)->deep ?? 0;
+
+foreach (g($folder, $x, $deep) as $k => $v) {
+    if ($v = (new Page($k))->time) {
+        $v = explode('-', (string) $v);
+        $archives[$v[0]][$v[1]][] = 1;
+    }
+}
+
+if (!$archives) {
+    return;
+}
+
+$sub_archive = $state->x->archive->sub ?? '/archive';
+
+if ($site->is('archives')) {
+    $current ??= $archive->f('Y-m');
+} else if ($site->is('page')) {
+    $current ??= $page->time->f('Y-m');
+} else {
+    $current ??= date('Y-m');
+}
+
+krsort($archives);
+
 $content = "";
 
-if (isset($state->x->archive)) {
-    $archives = [];
-    $deep = 0;
-    $sub_archive = $state->x->archive->sub ?? '/archive';
-    $sub_log = $sub ?? $state->subLog ?? '/article';
-    $folder = LOT . D . 'page' . rawurldecode($sub_log);
-    if ($file = exist(dirname($folder) . D . '{#,}' . basename($folder) . '.{' . ($x = x\page\x()) . '}', 1)) {
-        $deep = (new Page($file))->deep ?? 0;
-    }
-    foreach (g($folder, $x, $deep) as $k => $v) {
-        if ($v = (new Page($k))->time) {
-            $v = explode('-', (string) $v);
-            $archives[$v[0]][$v[1]][] = 1;
+foreach ($archives as $k => $v) {
+    $k = (string) $k;
+    $content .= '<details' . ($k === explode('-', $current)[0] ? ' open' : "") . ' role="tree">';
+    $content .= '<summary aria-level="1" role="treeitem">';
+    $content .= '<a' . ($k === explode('-', $current)[0] ? ' aria-current="page"' : "") . ' href="' . eat($link->base($sub_log . $sub_archive . '/' . $k . '/1')) . '">' . $k . '</a>';
+    $content .= ' <span aria-label="' . eat(i('%d archive' . (1 === ($i = count($v)) ? "" : 's'), [$i])) . '" role="status">(' . $i . ')</span>';
+    $content .= '</summary>';
+    if ($v && is_array($v)) {
+        krsort($v);
+        $content .= '<ul role="group">';
+        foreach ($v as $kk => $vv) {
+            $content .= '<li aria-level="2" role="treeitem">';
+            $content .= '<a' . ($k . '-' . $kk === $current ? ' aria-current="page"' : "") . ' href="' . eat($link->base($sub_log . $sub_archive . '/' . $k . '-' . $kk . '/1')) . '">' . $k . ' ' . i(date('F', mktime(0, 0, 0, $kk, 1))) . '</a>';
+            $content .= ' <span aria-label="' . eat(i('%d post' . (1 === ($ii = count($vv)) ? "" : 's'), [$ii])) . '" role="status">(' . $ii . ')</span>';
+            $content .= '</li>';
         }
+        $content .= '</ul>';
     }
-    if ($site->is('archives') && isset($archive)) {
-        $current = $archive->format('Y-m');
-    } else if ($site->is('page') && isset($page)) {
-        $current = $page->time->format('Y-m');
-    }
-    krsort($archives);
-    foreach ($archives as $k => $v) {
-        $k = (string) $k;
-        if (!isset($current)) {
-            $current = $k;
-        }
-        $content .= '<details' . (($open = $k === explode('-', $current)[0]) ? ' open' : "") . ' role="tree">';
-        $content .= '<summary aria-level="1" role="treeitem">';
-        $content .= '<a' . ($open ? ' aria-current="page"' : "") . ' href="' . eat(long($sub_log . $sub_archive . '/' . $k . '/1')) . '">' . $k . '</a>';
-        $content .= ' <span aria-label="' . eat(i('%d archive' . (1 === ($i = count($v)) ? "" : 's'), [$i])) . '" role="status">(' . $i . ')</span>';
-        $content .= '</summary>';
-        if (is_array($v)) {
-            krsort($v);
-            $content .= '<ul role="group">';
-            foreach ($v as $kk => $vv) {
-                $content .= '<li aria-level="2" role="treeitem">';
-                $content .= '<a' . ($k . '-' . $kk === $current ? ' aria-current="page"' : "") . ' href="' . eat(long($sub_log . $sub_archive . '/' . $k . '-' . $kk . '/1')) . '">' . $k . ' ' . i(date('F', mktime(0, 0, 0, $kk, 1))) . '</a>';
-                $content .= ' <span aria-label="' . eat(i('%d post' . (1 === ($ii = count($vv)) ? "" : 's'), [$ii])) . '" role="status">(' . $ii . ')</span>';
-                $content .= '</li>';
-            }
-            $content .= '</ul>';
-        }
-        $content .= '</details>';
-    }
-} else {
-    $content .= '<p role="status">' . i('Missing %s extension.', ['<a href="https://mecha-cms.com/store/extension/archive" target="_blank">archive</a>']) . '</p>';
+    $content .= '</details>';
 }
 
 echo self::widget([

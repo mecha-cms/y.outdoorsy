@@ -1,8 +1,8 @@
-<?= isset($state->x->view) ? self::widget('page', [
+<?= isset($state->x->visit) ? self::widget('page', [
     'limit' => $limit ?? 5,
-    'sort' => [-1, 'view'],
+    'sort' => [-1, 'visit'],
     'title' => $title ?? i('Popular %s', ['Posts'])
 ]) : self::widget([
-    'content' => '<p role="status">' . i('Missing %s extension.', ['<a href="https://mecha-cms.com/store/extension/view" target="_blank">view</a>']) . '</p>',
+    'content' => '<p role="status">' . i('Missing %s extension.', ['<a href="https://mecha-cms.com/store/extension/visit" target="_blank">visit</a>']) . '</p>',
     'title' => $title ?? i('Popular %s', ['Posts'])
 ]);

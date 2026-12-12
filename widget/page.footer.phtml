@@ -1,0 +1,21 @@
+<?php
+
+if (isset($state->x->user) && is_object($o = $page->author ?? $page->user ?? 0)) {
+    $author = '<a href="' . eat(first($o->links ?? []) ?? $o->link) . '" rel="author" target="_blank">' . $o . '</a>';
+} else if ($s = $page->author) {
+    $author = $s;
+}
+
+$time = '<time datetime="' . $page->time->format('c') . '">' . $page->time('%I:%M %p') . '</time>';
+
+echo i('Posted by %s at %s', [$author ?? '<span role="status">' . i('Anonymous') . '</span>', $time]);
+
+if (isset($state->x->tag) && ($count = q($o = $page->tags ?? 0))) {
+    echo '<br>';
+    echo i('Tag' . (1 === $count ? "" : 's')) . ': ';
+    $r = [];
+    foreach ($o->sort([1, 'title']) as $oo) {
+        $r[] = '<a href="' . eat($oo->link) . '" rel="tag">' . $oo->title . '</a>';
+    }
+    echo implode(', ', $r);
+}

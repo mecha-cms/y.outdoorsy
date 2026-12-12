@@ -105,11 +105,16 @@
                   <?php endif; ?>
                 </div>
                 <?php if ($site->has('parent')): ?>
-                  <?php if (isset($state->x->comment)): ?>
-                    <?= self::comments(); ?>
-                  <?php endif; ?>
+                  <footer>
+                    <p>
+                      <?= self::widget('page.footer'); ?>
+                    </p>
+                  </footer>
                 <?php endif; ?>
               </article>
+              <?php if (isset($state->x->comment) && $site->has('parent')): ?>
+                <?= self::comments(); ?>
+              <?php endif; ?>
             <?php else: ?>
               <article class="page">
                 <header>
@@ -225,7 +230,7 @@
             <?php endif; ?>
           <?php endif; ?>
         </main>
-        <?= self::part('aside'); ?>
+        <?= self::aside(); ?>
       </div>
       <footer class="footer">
         <div class="function">

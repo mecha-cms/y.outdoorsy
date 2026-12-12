@@ -1,8 +1,11 @@
 <?php
 
+if (!isset($state->x->search)) {
+    echo '<p role="status">' . i('Missing %s extension.', ['<a href="https://mecha-cms.com/store/extension/search" target="_blank">search</a>']) . '</p>';
+    return;
+}
+
 echo self::widget([
-    'content' => isset($state->x->search) ? '<search>' . self::form('search', [
-        'sub' => $sub ?? $state->subLog ?? '/article',
-    ]) . '</search>' : '<p role="status">' . i('Missing %s extension.', ['<a href="https://mecha-cms.com/store/extension/search" target="_blank">search</a>']) . '</p>',
+    'content' => '<search>' . ($content ?? self::form('search', ['sub' => $sub ?? $state->subLog ?? '/article'])) . '</search>',
     'title' => $title ?? i('Search')
 ]);
