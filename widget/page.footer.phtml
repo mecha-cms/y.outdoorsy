@@ -6,7 +6,7 @@ if (isset($state->x->user) && is_object($o = $page->author ?? $page->user ?? 0))
     $author = $s;
 }
 
-$time = '<time datetime="' . $page->time->format('c') . '">' . $page->time('%I:%M %p') . '</time>';
+$time = '<time datetime="' . $page->time->f('c') . '">' . $page->time('%I:%M %p') . '</time>';
 
 echo i('Posted by %s at %s', [$author ?? '<span role="status">' . i('Anonymous') . '</span>', $time]);
 
